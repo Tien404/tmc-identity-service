@@ -1,0 +1,26 @@
+name: tmc
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: tmc-postgres
+    environment:
+      POSTGRES_DB: tmc
+      POSTGRES_USER: ${IDENTITY_JDBC_USER:-tmc}
+      POSTGRES_PASSWORD: ${IDENTITY_JDBC_PASSWORD:?Set IDENTITY_JDBC_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./sql/employees.sql:/docker-entrypoint-initdb.d/01-employees.sql:ro
+      - ./sql/demo-data.sql:/docker-entrypoint-initdb.d/02-demo-data.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+    name: tmc-postgres-data
