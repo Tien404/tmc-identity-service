@@ -3,8 +3,10 @@ package com.tmc.identity;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.stereotype.Repository;
+import org.springframework.context.annotation.Profile;
 
 @Repository
+@Profile("!postgres")
 public class DemoEmployeeRepository implements EmployeeRepository {
     private final List<Employee> employees = List.of(
         new Employee(1, "Alex Morgan", 1, true),

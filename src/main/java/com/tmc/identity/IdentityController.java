@@ -36,5 +36,11 @@ public class IdentityController {
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public Map<String, String> invalid(IllegalArgumentException e) { return Map.of("message", e.getMessage()); }
 
+    @ExceptionHandler(IllegalStateException.class)
+    @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
+    public Map<String, String> unavailable() {
+        return Map.of("message", "Identity service is temporarily unavailable");
+    }
+
     public record ValidationRequest(@NotBlank String token, @Positive int factoryId) {}
 }
