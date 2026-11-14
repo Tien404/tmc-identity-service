@@ -61,6 +61,22 @@ public class PostgresEmployeeRepository implements EmployeeRepository {
         }
     }
 
+    @Override
+    public Optional<String> findPasswordHash(int id) {
+        try (var connection = DriverManager.getConnection(url, connectionOptions);
+             var statement = connection.prepareStatement(
+                 "SELECT password_hash FROM employees WHERE id = ?")) {
+            statement.setInt(1, id);
+            try (var rows = statement.executeQuery()) {
+                return rows.next()
+                    ? Optional.ofNullable(rows.getString("password_hash"))
+                    : Optional.empty();
+            }
+        } catch (SQLException error) {
+            throw new IllegalStateException("Employee database is unavailable", error);
+        }
+    }
+
     private Employee readEmployee(ResultSet rows) throws SQLException {
         return new Employee(rows.getInt("id"), rows.getString("name"),
             rows.getInt("factory_id"), rows.getBoolean("active"));

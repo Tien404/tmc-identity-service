@@ -14,6 +14,14 @@ public class DemoEmployeeRepository implements EmployeeRepository {
         new Employee(3, "Casey Taylor", 1, false)
     );
 
+    private final String passwordHash =
+        new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder().encode("1");
+
+    @Override
+    public Optional<String> findPasswordHash(int id) {
+        return findById(id).map(employee -> passwordHash);
+    }
+
     public List<Employee> findAll() { return employees; }
     public Optional<Employee> findById(int id) {
         return employees.stream().filter(e -> e.id() == id).findFirst();
