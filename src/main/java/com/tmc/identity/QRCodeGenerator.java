@@ -6,7 +6,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class QRCodeGenerator {
-    private static final Duration TOKEN_LIFETIME = Duration.ofSeconds(60);
+    private static final Duration TOKEN_LIFETIME = Duration.ofSeconds(30);
 
     private final EmployeeRepository employees;
     private final TokenIssuer tokenIssuer;
